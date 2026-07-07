@@ -9488,5 +9488,301 @@
     "explanation": "LLMs generate context-aware code suggestions and respond to user prompts.",
     "source": "p061.png",
     "course": "copilot"
+  },
+  "390a607ffb5237c8e497ec9c81ceee74e6ef5d2aa1bdb13cfa0e6f8c702ef139": {
+    "question": "Which of the following best describes the relationship between InnerSource and open-source programs?",
+    "type": "single",
+    "options": [
+      {
+        "text": "Anyone can offer a contribution to an open-source program, whereas InnerSource programs only accept contributions from members of the team that owns the repository.",
+        "correct": false
+      },
+      {
+        "text": "InnerSource programs are forked from open-source programs by organizations that only use and maintain them privately moving forward.",
+        "correct": false
+      },
+      {
+        "text": "InnerSource programs are fundamentally the same as open-source programs, except that their access is limited to people within their organization.",
+        "correct": true
+      },
+      {
+        "text": "Anyone can use InnerSource programs and can also view, modify, and distribute a project for any purpose.",
+        "correct": false
+      }
+    ],
+    "explanation": "Both InnerSource and open-source programs are designed to accept contributions from people outside the team that owns the repository. However, with open-source the scope is expanded to anyone in the world, whereas InnerSource limits access to people within the organization.",
+    "source": "p001.jpg"
+  },
+  "589e48a2bb295082a46c1cc5602a387527e820f3b245949a55c08fe727eeeda1": {
+    "question": "What are the different options that allow you to automate operations in your GitHub Project?",
+    "type": "multiple",
+    "options": [
+      {
+        "text": "GitHub Charts",
+        "correct": false
+      },
+      {
+        "text": "GitHub Dependabot",
+        "correct": false
+      },
+      {
+        "text": "GitHub GraphQL API",
+        "correct": true
+      },
+      {
+        "text": "Project workflows",
+        "correct": true
+      },
+      {
+        "text": "Project items",
+        "correct": false
+      },
+      {
+        "text": "GitHub Copilot",
+        "correct": false
+      },
+      {
+        "text": "GitHub Actions",
+        "correct": true
+      }
+    ],
+    "explanation": "You can automate operations in a GitHub Project using the built-in Project workflows, the GitHub GraphQL API, and GitHub Actions.",
+    "source": "p002.png"
+  },
+  "5fc97eac340cf68b398120b451661395c9473356027419cb6717467f38ca5d71": {
+    "question": "What are Enterprise Managed Users?",
+    "type": "single",
+    "options": [
+      {
+        "text": "It's a user account without access to GitHub web UI but is rather only used for automation tasks in your GitHub Enterprise.",
+        "correct": false
+      },
+      {
+        "text": "It's a GitHub Enterprise feature that allows you to manage user access from an external identity provider such as Azure AD or Okta.",
+        "correct": true
+      },
+      {
+        "text": "It's a shared user account that can be used by multiple users in your Enterprise.",
+        "correct": false
+      },
+      {
+        "text": "It's a GitHub Enterprise support user that can be used to manage your Enterprise by GitHub Support once requested.",
+        "correct": false
+      }
+    ],
+    "explanation": "Enterprise Managed Users (EMU) let you manage the lifecycle and authentication of your members through an external identity provider (IdP) such as Azure AD or Okta.",
+    "source": "p003.png"
+  },
+  "82ac38aa688bf08508376a69b01f7f2d305f36daca103ef7315bdc70cd00f349": {
+    "question": "You would like to include an HTML snippet in your GitHub Pages website, but Markdown doesn't offer a way to render it. What should you do?",
+    "type": "single",
+    "options": [
+      {
+        "text": "Just add the HTML inline.",
+        "correct": true
+      },
+      {
+        "text": "Cut the content. If it's not supported in Markdown, then it's probably not worth including.",
+        "correct": false
+      },
+      {
+        "text": "Open an issue that requests Markdown support for your very specialized scenario.",
+        "correct": false
+      },
+      {
+        "text": "Implement a separate md file in the same branch and link it to your original content.",
+        "correct": false
+      }
+    ],
+    "explanation": "Markdown is not a complete replacement for HTML, so it's understood that you may need to add HTML inline to get the desired results. There are however different Markdown renderers and there are sometimes limitations.",
+    "source": "p004.png"
+  },
+  "8743349d1962f0605d4d2df4f552e84adcb84aace2b5e06d7e1c637ba221a7cd": {
+    "question": "GitHub Action workflows are triggered by events. Which of these are valid events that GitHub Actions support?",
+    "type": "multiple",
+    "options": [
+      {
+        "text": "A commit is pushed to a branch",
+        "correct": true
+      },
+      {
+        "text": "A change is made to the repository settings",
+        "correct": false
+      },
+      {
+        "text": "A pull request is opened",
+        "correct": true
+      },
+      {
+        "text": "A new vulnerability has been detected in a dependency",
+        "correct": false
+      },
+      {
+        "text": "A new member has been added to the repository",
+        "correct": false
+      }
+    ],
+    "explanation": "Pushing a commit to a branch and opening a pull request are valid events that can trigger a GitHub Actions workflow. Detecting a new vulnerability in a dependency is a feature of Dependabot, not a workflow trigger event.",
+    "source": "p005.png"
+  },
+  "b53dcfa076fc0c9edb08a8a9ef98ede1abd85e5c21dd35f56e778cf30d56b2d9": {
+    "question": "Which of these statements about saved replies are true?",
+    "type": "multiple",
+    "options": [
+      {
+        "text": "Saved replies are comments that you can reuse in issues and pull requests.",
+        "correct": true
+      },
+      {
+        "text": "When someone comments on your issue or pull request, you can save their reply and set a notification to remind yourself about responding to it later.",
+        "correct": false
+      },
+      {
+        "text": "Saved replies are only available to repository owners which can setup automated replies to issues and pull requests.",
+        "correct": false
+      },
+      {
+        "text": "You can create, edit and delete them in your GitHub account settings in the Saved replies section.",
+        "correct": true
+      }
+    ],
+    "explanation": "Saved replies are reusable comments you can add to issues and pull requests, and you manage (create, edit, delete) them in your GitHub account settings under the Saved replies section.",
+    "source": "p006.png"
+  },
+  "d025a57c87479516c565180a9e0cbd8022c437bf14f7e9242c24a090a50a76e9": {
+    "question": "Your team has been receiving low-quality bug reports without enough information to properly diagnose the issues. Of the following choices, which is the best way to address the issue?",
+    "type": "single",
+    "options": [
+      {
+        "text": "Use GitHub Script to add a workflow action that automatically rejects any issues with a description fewer than 200 characters long.",
+        "correct": false
+      },
+      {
+        "text": "Add an ISSUE_TEMPLATE.md file that includes fields for reproduction steps, system properties, and instructions for generating and including important logs.",
+        "correct": true
+      },
+      {
+        "text": "Add a CONTRIBUTING.md file that clearly explains what's expected in bug reports, such as reproduction steps, system properties, and instructions for generating and including important logs.",
+        "correct": false
+      },
+      {
+        "text": "Add a issues.md file that clearly explains what's expected in bug reports, such as reproduction steps, system properties, and instructions for generating and including important logs.",
+        "correct": false
+      }
+    ],
+    "explanation": "An action may enforce a minimum length but doesn't necessarily mean your team will receive the information needed to diagnose and fix bugs. An issue template with structured fields guides reporters to include the right details.",
+    "source": "p007.jpg"
+  },
+  "db10542fa294f54f1dd2cd7e2ded685c11fe3924fd5339f461d48b10285049eb": {
+    "question": "What are the different options that allow you to automate operations in your GitHub Project?",
+    "type": "multiple",
+    "options": [
+      {
+        "text": "Project items",
+        "correct": false
+      },
+      {
+        "text": "GitHub GraphQL API",
+        "correct": true
+      },
+      {
+        "text": "GitHub Charts",
+        "correct": false
+      },
+      {
+        "text": "GitHub Dependabot",
+        "correct": false
+      },
+      {
+        "text": "GitHub Copilot",
+        "correct": false
+      },
+      {
+        "text": "GitHub Actions",
+        "correct": true
+      },
+      {
+        "text": "Project workflows",
+        "correct": true
+      }
+    ],
+    "explanation": "You can automate operations in a GitHub Project using the built-in Project workflows, the GitHub GraphQL API, and GitHub Actions.",
+    "source": "p008.png"
+  },
+  "e0f6a19c0ce78c6861d44473586ab5807c368a9adc2ec90781892892807f2efd": {
+    "question": "You want to grant a user permissions to add and remove organization members to and from a team. Which permission would you need to grant that user?",
+    "type": "single",
+    "options": [
+      {
+        "text": "Admin permission on all related repository",
+        "correct": false
+      },
+      {
+        "text": "Maintain permission on at least one related repository",
+        "correct": false
+      },
+      {
+        "text": "Organization billing manager",
+        "correct": false
+      },
+      {
+        "text": "Team maintainer",
+        "correct": true
+      }
+    ],
+    "explanation": "The team maintainer permission is used for adding and removing organization members to and from a team.",
+    "source": "p009.jpg"
+  },
+  "e75f31212448d55667c97dfe76555c4b08a354f67cea5f66e5b4fa13a4ec8315": {
+    "question": "What is the minimum repository role a user must have to directly push commits to a repository owned by an organization?",
+    "type": "single",
+    "options": [
+      {
+        "text": "Triage",
+        "correct": false
+      },
+      {
+        "text": "Maintain",
+        "correct": false
+      },
+      {
+        "text": "Write",
+        "correct": true
+      },
+      {
+        "text": "Read",
+        "correct": false
+      },
+      {
+        "text": "Admin",
+        "correct": false
+      }
+    ],
+    "explanation": "The Write role is the minimum repository role that allows a user to push commits directly to a repository. Read and Triage cannot push, while Maintain and Admin also can but exceed the minimum.",
+    "source": "p010.png"
+  },
+  "f478e95012aae85d6c52fee0fac3ec7f715622bc8b64c1ac7596b24a18bff35f": {
+    "question": "What is needed before you can create a pull request on GitHub?",
+    "type": "single",
+    "options": [
+      {
+        "text": "Send a patch file to maintainers via email",
+        "correct": false
+      },
+      {
+        "text": "Clone a repo, commit changes, and force push",
+        "correct": false
+      },
+      {
+        "text": "Get accepted as a team member",
+        "correct": false
+      },
+      {
+        "text": "Fork a repo, clone it, commit changes, and push to your fork",
+        "correct": true
+      }
+    ],
+    "explanation": "To open a pull request from outside a repository you fork the repo, clone it, commit your changes, and push them to your fork — then you can open a pull request back to the original repository.",
+    "source": "p011.png"
   }
 }
