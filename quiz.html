@@ -142,6 +142,10 @@
   .ghost.danger:hover{color:#f85149;border-color:#f85149;background:rgba(248,81,73,.08)}
   .ghost.finish{color:#79c0ff;border-color:#1f4d80}
   .ghost.finish:hover{color:#cae8ff;border-color:var(--accent);background:rgba(47,129,247,.10)}
+  .ghost.star{color:#e3b341;border-color:#6d5a1f}
+  .ghost.star:hover{color:#f2cc60;border-color:#e3b341;background:rgba(227,179,65,.10)}
+  .ghost.star.on{color:#f2cc60;border-color:#e3b341;background:rgba(227,179,65,.14)}
+  .staropts{margin:6px 0 2px}
   .resetrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px;
     padding-top:18px;border-top:1px solid var(--border);max-width:560px}
   .resetrow .resethint{font-size:12px;color:var(--muted);flex:1;min-width:200px}
@@ -359,6 +363,21 @@ function saveRetired(){
   try{ localStorage.setItem(RETIRED_KEY, JSON.stringify([...retiredKeys])); }catch(e){}
 }
 
+// questions the tester "starred" for focused study — keyed by question text (like
+// retired) so favorites survive rebuilds and span every session. Stars are a
+// deliberate curation, so they are NOT wiped by "Reset all history".
+const STARRED_KEY = STORE_KEY + "_starred";
+let starredKeys = new Set();
+function isStarred(q){ return q && starredKeys.has(q._key); }
+function starredCount(){ return livePool().filter(isStarred).length; }
+function loadStarred(){
+  try{ const r=localStorage.getItem(STARRED_KEY); if(!r) return new Set();
+    const a=JSON.parse(r); return new Set(Array.isArray(a)?a:[]); }catch(e){ return new Set(); }
+}
+function saveStarred(){
+  try{ localStorage.setItem(STARRED_KEY, JSON.stringify([...starredKeys])); }catch(e){}
+}
+
 function transient(){ return filterActive || focusActive; }
 function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 
@@ -453,6 +472,7 @@ function updateImproveBtn(){
 function boot(){
   QUESTIONS.forEach((q,i)=>{ q.id=i; q.firstAttempt=true; q._key=qKey(q); });
   retiredKeys = loadRetired();
+  starredKeys = loadStarred();
   const saved = loadProgress();
   if(saved){ showResume(saved); } else { freshStart(); }
 }
@@ -476,15 +496,20 @@ function sizeStops(n){
 
 // pick the eligible question pool for the chosen type + prior-test options.
 // returns {forced, rest}: forced = previously-missed questions to guarantee in, rest = the rest.
-function eligible(typeSel, includeMissed, missedSet, excludeSet){
+function eligible(typeSel, includeMissed, missedSet, excludeSet, starOpts){
+  starOpts = starOpts || {};
   const typeOk = q => typeSel==='both' ? true
                     : typeSel==='multiple' ? q.type==='multiple'
                     : q.type!=='multiple';
-  const base = ACTIVE.filter(q=>typeOk(q) && !isRetired(q));
-  let forced = (includeMissed && missedSet) ? base.filter(q=>missedSet.has(q.id)) : [];
-  const fIds = new Set(forced.map(q=>q.id));
-  let rest = base.filter(q=>!fIds.has(q.id));
-  if(excludeSet && excludeSet.size) rest = rest.filter(q=>!excludeSet.has(q.id));
+  let base = ACTIVE.filter(q=>typeOk(q) && !isRetired(q));
+  if(starOpts.onlyStarred) base = base.filter(isStarred);   // restrict pool to starred
+  const forcedIds = new Set();
+  if(includeMissed && missedSet) base.forEach(q=>{ if(missedSet.has(q.id)) forcedIds.add(q.id); });
+  if(starOpts.includeStarred && !starOpts.onlyStarred) base.forEach(q=>{ if(isStarred(q)) forcedIds.add(q.id); });
+  let forced = base.filter(q=>forcedIds.has(q.id));
+  let rest = base.filter(q=>!forcedIds.has(q.id));
+  // last-test exclusions don't apply to a deliberate "only starred" run
+  if(!starOpts.onlyStarred && excludeSet && excludeSet.size) rest = rest.filter(q=>!excludeSet.has(q.id));
   return {forced, rest};
 }
 
@@ -524,6 +549,15 @@ function showSetup(){
   const retiredNote = retiredKeys.size
     ? `<p class="ptitle" style="margin-top:10px">${retiredKeys.size} question${retiredKeys.size>1?'s':''} hidden via “Don’t ask again”. <a href="#" id="restoreRetired">Restore them</a>.</p>` : '';
 
+  const starCount = starredCount();
+  const starHtml = starCount ? `
+      <div class="staropts">
+        <label class="chk"><input type="checkbox" id="optStarOnly">
+          <span>Test <b>only</b> my <b>★ ${starCount}</b> starred question${starCount>1?'s':''}</span></label>
+        <label class="chk"><input type="checkbox" id="optStarInclude">
+          <span>Make sure my <b>★ ${starCount}</b> starred question${starCount>1?'s':''} are <b>included</b> in this test</span></label>
+      </div>` : '';
+
   const priorHtml = (showPrior || retiredNote) ? `
       <div class="prioropts">
         ${showPrior ? `<p class="ptitle">Your last test drew <b>${lastSeen.length}</b> of ${liveTotal} questions${lastAnswered.length?` — you answered <b>${lastAnswered.length}</b>`:''}${unansweredIds.length?`, with <b>${unansweredIds.length}</b> left unanswered`:''}.</p>` : ''}
@@ -546,6 +580,7 @@ function showSetup(){
         <button data-t="multiple">Multiple answer<span class="cnt">${multiCount}</span></button>
       </div>
       ${priorHtml}
+      ${starHtml}
       <div class="timeropt">
         <label class="chk"><input type="checkbox" id="optTimer">
           <span>Show a <b>response timer</b> while I work, with a <b>pause</b> button for breaks.
@@ -569,16 +604,20 @@ function showSetup(){
     const includeUnanswered = ue ? ue.checked : true;
     const om = document.getElementById('optMissed');
     const includeMissed = !!(om && om.checked);
+    const so = document.getElementById('optStarOnly');
+    const si = document.getElementById('optStarInclude');
+    const onlyStarred = !!(so && so.checked);
+    const includeStarred = !!(si && si.checked);
     const excludeSet = new Set();
     if(!includeAnswered) answeredSet.forEach(id=>excludeSet.add(id));
     if(!includeUnanswered) unansweredSet.forEach(id=>excludeSet.add(id));
-    return {includeMissed, excludeSet};
+    return {includeMissed, excludeSet, starOpts:{onlyStarred, includeStarred}};
   };
 
   let stops=[], idx=0;
   function available(){
-    const {includeMissed, excludeSet} = getOpts();
-    const {forced, rest} = eligible(typeSel, includeMissed, missedSet, excludeSet);
+    const {includeMissed, excludeSet, starOpts} = getOpts();
+    const {forced, rest} = eligible(typeSel, includeMissed, missedSet, excludeSet, starOpts);
     return forced.length + rest.length;
   }
   function rebuild(){
@@ -626,6 +665,13 @@ function showSetup(){
   const optSeenEl=document.getElementById('optSeen'); if(optSeenEl) optSeenEl.addEventListener('change',rebuild);
   const optUnansEl=document.getElementById('optUnanswered'); if(optUnansEl) optUnansEl.addEventListener('change',rebuild);
   const om=document.getElementById('optMissed'); if(om) om.addEventListener('change',rebuild);
+  const soEl=document.getElementById('optStarOnly');
+  const siEl=document.getElementById('optStarInclude');
+  if(soEl) soEl.addEventListener('change',()=>{
+    if(siEl){ siEl.disabled = soEl.checked; if(soEl.checked) siEl.checked=false; }  // "only" supersedes "include"
+    rebuild();
+  });
+  if(siEl) siEl.addEventListener('change',rebuild);
   const rr=document.getElementById('restoreRetired');
   if(rr) rr.addEventListener('click',e=>{ e.preventDefault(); retiredKeys=new Set(); saveRetired(); showSetup(); });
   const resetBtn=document.getElementById('resetAllBtn');
@@ -639,9 +685,9 @@ function showSetup(){
     if(document.getElementById('startBtn').disabled) return;
     const i=+document.getElementById('cntSlider').value;
     const count = (i===stops.length-1) ? 0 : stops[i];
-    const {includeMissed, excludeSet} = getOpts();
+    const {includeMissed, excludeSet, starOpts} = getOpts();
     const showTimer = !!(document.getElementById('optTimer') && document.getElementById('optTimer').checked);
-    beginTest(count, {typeSel, includeMissed, excludeSet, missedSet, showTimer});
+    beginTest(count, {typeSel, includeMissed, excludeSet, missedSet, showTimer, starOpts});
   });
   rebuild();
 }
@@ -656,7 +702,7 @@ function beginTest(count, opts){
   firstSeen=new Set();answeredUnique=new Set();current=null;locked=false;
   ACTIVE.forEach(q=>q.firstAttempt=true);
 
-  const {forced, rest} = eligible(typeSel, includeMissed, opts.missedSet, opts.excludeSet);
+  const {forced, rest} = eligible(typeSel, includeMissed, opts.missedSet, opts.excludeSet, opts.starOpts);
   shuffle(forced); shuffle(rest);
   let pool;
   if(count && count>0){
@@ -901,6 +947,7 @@ function render(){
       <button id="nextBtn" class="secondary" style="display:none">Next →</button>
       <div class="actions-right" id="skipWrap">
         <button id="skipBtn" class="ghost" title="Skip this question for now — it won't count toward your score">↷ Skip</button>
+        <button id="starBtn" class="ghost star" title="Star this question to save it for focused study — you can build a test from only your starred questions">☆ Star</button>
         <button id="retireBtn" class="ghost danger" title="Remove this question from all future tests (you already know it)">✕ Don't ask again</button>
         <button id="finishBtn" class="ghost finish" title="End the test now and tally your results from the questions you've completed so far">🏁 Finish test</button>
       </div>
@@ -916,6 +963,8 @@ function render(){
   document.getElementById('submit').addEventListener('click',grade);
   document.getElementById('nextBtn').addEventListener('click',next);
   document.getElementById('skipBtn').addEventListener('click',skipCurrent);
+  document.getElementById('starBtn').addEventListener('click',toggleStarCurrent);
+  updateStarBtn();
   document.getElementById('retireBtn').addEventListener('click',retireCurrent);
   document.getElementById('finishBtn').addEventListener('click',finishTest);
   const rov=document.getElementById('resumeOverlayBtn');
@@ -958,6 +1007,25 @@ function retireCurrent(){             // allowed before OR after submitting
   current=null; locked=false;
   saveProgress('question');
   next();
+}
+// mark/unmark the current question as a star — does NOT drop it or advance;
+// starring just saves it for focused study, so the user keeps going.
+function updateStarBtn(){
+  const b=document.getElementById('starBtn');
+  if(!b || !current) return;
+  const on=isStarred(current);
+  b.classList.toggle('on',on);
+  b.textContent = on ? '★ Starred' : '☆ Star';
+  b.title = on
+    ? 'Starred — saved for focused study. Click to unstar.'
+    : 'Star this question to save it for focused study — you can build a test from only your starred questions';
+}
+function toggleStarCurrent(){
+  if(!current) return;
+  if(isStarred(current)) starredKeys.delete(current._key);
+  else starredKeys.add(current._key);
+  saveStarred();
+  updateStarBtn();
 }
 // end the test early and tally results from only the questions completed so far
 function finishTest(){
