@@ -8502,29 +8502,33 @@
     "source": "Copilot Fundamentals · Introduction to GitHub Copilot / AI pair programmer"
   },
   {
-    "question": "What does the Copilot chat experience inside a supported editor let you do?",
-    "type": "single",
+    "question": "Which of the following can you do with GitHub Copilot Chat inside a supported editor? (Select all that apply)",
+    "type": "multiple",
     "options": [
       {
-        "text": "Ask questions about your code, get explanations of logic or errors, and generate tests or documentation using your project context",
+        "text": "Ask questions about your code and get explanations of logic or errors",
         "correct": true
       },
       {
-        "text": "Only autocomplete a single line of code at a time with no conversation",
-        "correct": false
+        "text": "Generate unit tests for a selected function",
+        "correct": true
       },
       {
-        "text": "Replace your editor's source control with a built-in Git client",
-        "correct": false
+        "text": "Generate documentation for your code",
+        "correct": true
       },
       {
         "text": "Deploy your application to a cloud provider",
         "correct": false
+      },
+      {
+        "text": "Replace the editor's built-in source control with a Git client",
+        "correct": false
       }
     ],
-    "explanation": "Copilot chat is an interactive experience in supported editors. It understands your code context so you can ask questions, get explanations of logic or errors, and generate tests, documentation, or implementation ideas.",
+    "explanation": "Copilot Chat is an interactive experience in supported editors. Using your project context it can answer questions, explain logic or errors, and generate artifacts such as unit tests and documentation. It does not deploy applications or replace your editor's source control.",
     "course": "copilot",
-    "source": "Copilot Fundamentals · Introduction to GitHub Copilot / AI pair programmer"
+    "source": "curated:multi-2026-07 (converted)"
   },
   {
     "question": "When you open a pull request, how can GitHub Copilot help reviewers?",
@@ -11298,29 +11302,37 @@
     "source": "copilot screenshots"
   },
   {
-    "question": "Which of the following rules is a principle of the 4S Method of prompt engineering?",
-    "type": "single",
+    "question": "Which of the following are principles of the 4S method of prompt engineering? (Select all that apply)",
+    "type": "multiple",
     "options": [
       {
-        "text": "Specify instructions explicitly and in detail.",
+        "text": "Single – focus each prompt on one task",
         "correct": true
       },
       {
-        "text": "Summarize code objectives concisely.",
+        "text": "Specific – be explicit about what you want",
+        "correct": true
+      },
+      {
+        "text": "Short – keep the prompt concise",
+        "correct": true
+      },
+      {
+        "text": "Surround – give Copilot related context",
+        "correct": true
+      },
+      {
+        "text": "Sequential – always number your prompts",
         "correct": false
       },
       {
-        "text": "Streamline processes for efficient code suggestions.",
-        "correct": false
-      },
-      {
-        "text": "Simplify coding languages for universal understanding.",
+        "text": "Structured – write prompts only in JSON",
         "correct": false
       }
     ],
-    "explanation": "The 4S Method includes being Specific — give explicit, detailed instructions.",
+    "explanation": "The 4S method of prompt engineering is Single, Specific, Short, and Surround: focus on one task, be specific, keep it concise, and surround Copilot with relevant context. 'Sequential' and 'Structured' are not part of the method.",
     "course": "copilot",
-    "source": "copilot screenshots"
+    "source": "curated:multi-2026-07 (converted)"
   },
   {
     "question": "When using Copilot Code Review on GitHub.com, what important billing consideration should you be aware of?",
@@ -11811,46 +11823,62 @@
     "source": "p014.png"
   },
   {
-    "question": "What are some features of GitHub Copilot Free?",
-    "type": "single",
+    "question": "Which of the following are features of GitHub Copilot Free? (Select all that apply)",
+    "type": "multiple",
     "options": [
       {
-        "text": "It's a free unrestricted AI tool that works independent of code editors.",
-        "correct": false
-      },
-      {
-        "text": "It provides several suggestions and chats per month directly in your IDE and on github.com.",
+        "text": "A limited number of code completions each month (about 2,000)",
         "correct": true
       },
       {
-        "text": "It provides an option to enable slower responses, preserving your Copilot Pro quota.",
+        "text": "A limited number of Copilot Chat requests each month (about 50)",
+        "correct": true
+      },
+      {
+        "text": "Access to models such as Claude and GPT for chat",
+        "correct": true
+      },
+      {
+        "text": "Unlimited code completions with no monthly cap",
+        "correct": false
+      },
+      {
+        "text": "Works as a standalone tool with no code editor required",
         "correct": false
       }
     ],
-    "explanation": "GitHub Copilot Free provides a number of suggestions and chats per month directly in your IDE and on github.com.",
+    "explanation": "GitHub Copilot Free provides a capped number of code completions (~2,000) and chat requests (~50) per month directly in your IDE and on github.com, with access to models like Claude and GPT. It is not unlimited and works inside supported editors.",
     "course": "copilot",
-    "source": "p015.png"
+    "source": "curated:multi-2026-07 (converted)"
   },
   {
-    "question": "How can you accept GitHub Copilot's suggestions?",
-    "type": "single",
+    "question": "Which of the following are valid ways to accept a GitHub Copilot code suggestion in the editor? (Select all that apply)",
+    "type": "multiple",
     "options": [
       {
-        "text": "Press the Tab key.",
+        "text": "Press the Tab key to accept the entire suggestion",
         "correct": true
       },
       {
-        "text": "Press F1 key.",
+        "text": "Accept the suggestion word by word using the keyboard shortcut",
+        "correct": true
+      },
+      {
+        "text": "Hover the suggestion and click Accept",
+        "correct": true
+      },
+      {
+        "text": "Press F1 to accept the suggestion",
         "correct": false
       },
       {
-        "text": "Press F4 key.",
+        "text": "Press the Esc key to accept the suggestion",
         "correct": false
       }
     ],
-    "explanation": "Press the Tab key to accept a GitHub Copilot suggestion.",
+    "explanation": "You can accept a full Copilot suggestion with Tab, accept it word by word with the editor's accept-word shortcut, or hover the ghost text and click Accept. Esc dismisses the suggestion and F1 opens help.",
     "course": "copilot",
-    "source": "p015.png"
+    "source": "curated:multi-2026-07 (converted)"
   },
   {
     "question": "What is an important limitation developers should consider when using GitHub Copilot Agent Mode?",
@@ -12097,5 +12125,269 @@
     "explanation": "Copilot automates routine tasks by generating boilerplate code for common functionalities, such as setting up a REST API.",
     "course": "copilot",
     "source": "p039.png"
+  },
+  {
+    "question": "Which of the following are ways to interact with GitHub Copilot in Visual Studio Code? (Select all that apply)",
+    "type": "multiple",
+    "options": [
+      {
+        "text": "Inline code completions (ghost text) as you type",
+        "correct": true
+      },
+      {
+        "text": "Copilot Chat in the chat view",
+        "correct": true
+      },
+      {
+        "text": "Inline chat invoked in the editor",
+        "correct": true
+      },
+      {
+        "text": "Slash commands such as /explain and /tests",
+        "correct": true
+      },
+      {
+        "text": "Editing the model's weights directly from the editor",
+        "correct": false
+      },
+      {
+        "text": "A built-in merge-conflict resolver that ignores Copilot",
+        "correct": false
+      }
+    ],
+    "explanation": "In VS Code you interact with Copilot through inline completions (ghost text), the Copilot Chat view, inline chat in the editor, and slash commands like /explain and /tests. You cannot edit the model weights from the editor.",
+    "course": "copilot",
+    "source": "curated:multi-2026-07 (new)"
+  },
+  {
+    "question": "Which of the following are slash commands available in GitHub Copilot Chat? (Select all that apply)",
+    "type": "multiple",
+    "options": [
+      {
+        "text": "/explain",
+        "correct": true
+      },
+      {
+        "text": "/fix",
+        "correct": true
+      },
+      {
+        "text": "/tests",
+        "correct": true
+      },
+      {
+        "text": "/new",
+        "correct": true
+      },
+      {
+        "text": "/deploy",
+        "correct": false
+      },
+      {
+        "text": "/compile",
+        "correct": false
+      }
+    ],
+    "explanation": "Copilot Chat provides built-in slash commands such as /explain (explain code), /fix (suggest a fix), /tests (generate tests), and /new (scaffold a new project or workspace). /deploy and /compile are not Copilot Chat slash commands.",
+    "course": "copilot",
+    "source": "curated:multi-2026-07 (new)"
+  },
+  {
+    "question": "Which of the following are paid GitHub Copilot plans? (Select all that apply)",
+    "type": "multiple",
+    "options": [
+      {
+        "text": "Copilot Pro",
+        "correct": true
+      },
+      {
+        "text": "Copilot Pro+",
+        "correct": true
+      },
+      {
+        "text": "Copilot Business",
+        "correct": true
+      },
+      {
+        "text": "Copilot Enterprise",
+        "correct": true
+      },
+      {
+        "text": "Copilot Free",
+        "correct": false
+      },
+      {
+        "text": "Copilot Team",
+        "correct": false
+      }
+    ],
+    "explanation": "GitHub Copilot's paid plans are Pro, Pro+, Business, and Enterprise. Copilot Free is the no-cost tier, and 'Copilot Team' is not a plan.",
+    "course": "copilot",
+    "source": "curated:multi-2026-07 (new)"
+  },
+  {
+    "question": "Which of the following can provide additional context to GitHub Copilot to improve its suggestions? (Select all that apply)",
+    "type": "multiple",
+    "options": [
+      {
+        "text": "Other files open in editor tabs",
+        "correct": true
+      },
+      {
+        "text": "Code comments that describe your intent",
+        "correct": true
+      },
+      {
+        "text": "Descriptive function and variable names",
+        "correct": true
+      },
+      {
+        "text": "A repository custom-instructions file (e.g. .github/copilot-instructions.md)",
+        "correct": true
+      },
+      {
+        "text": "The color theme of your editor",
+        "correct": false
+      },
+      {
+        "text": "Your keyboard layout",
+        "correct": false
+      }
+    ],
+    "explanation": "Copilot draws context from open files/tabs, comments that state intent, meaningful names, and repository custom instructions. Cosmetic settings like editor theme or keyboard layout have no effect on suggestions.",
+    "course": "copilot",
+    "source": "curated:multi-2026-07 (new)"
+  },
+  {
+    "question": "Which tasks can GitHub Copilot Chat help a developer with? (Select all that apply)",
+    "type": "multiple",
+    "options": [
+      {
+        "text": "Explaining a block of code",
+        "correct": true
+      },
+      {
+        "text": "Suggesting fixes for errors",
+        "correct": true
+      },
+      {
+        "text": "Generating unit tests",
+        "correct": true
+      },
+      {
+        "text": "Answering general programming questions",
+        "correct": true
+      },
+      {
+        "text": "Guaranteeing bug-free production code",
+        "correct": false
+      },
+      {
+        "text": "Automatically deploying to production on its own",
+        "correct": false
+      }
+    ],
+    "explanation": "Copilot Chat can explain code, suggest fixes, generate tests, and answer programming questions. It is an assistant—it cannot guarantee bug-free code or deploy to production by itself, so human review is still required.",
+    "course": "copilot",
+    "source": "curated:multi-2026-07 (new)"
+  },
+  {
+    "question": "Which of the following are principles of Microsoft's Responsible AI standard? (Select all that apply)",
+    "type": "multiple",
+    "options": [
+      {
+        "text": "Fairness",
+        "correct": true
+      },
+      {
+        "text": "Reliability and safety",
+        "correct": true
+      },
+      {
+        "text": "Privacy and security",
+        "correct": true
+      },
+      {
+        "text": "Inclusiveness",
+        "correct": true
+      },
+      {
+        "text": "Transparency",
+        "correct": true
+      },
+      {
+        "text": "Accountability",
+        "correct": true
+      },
+      {
+        "text": "Profitability",
+        "correct": false
+      },
+      {
+        "text": "Speed",
+        "correct": false
+      }
+    ],
+    "explanation": "Microsoft's six Responsible AI principles are Fairness, Reliability & Safety, Privacy & Security, Inclusiveness, Transparency, and Accountability. Profitability and speed are not among them.",
+    "course": "copilot",
+    "source": "curated:multi-2026-07 (new)"
+  },
+  {
+    "question": "Which of the following are benefits of using GitHub Copilot? (Select all that apply)",
+    "type": "multiple",
+    "options": [
+      {
+        "text": "Accelerating repetitive or boilerplate coding",
+        "correct": true
+      },
+      {
+        "text": "Helping developers stay in the flow and stay focused",
+        "correct": true
+      },
+      {
+        "text": "Assisting with learning new languages and frameworks",
+        "correct": true
+      },
+      {
+        "text": "Removing the need for any human code review",
+        "correct": false
+      },
+      {
+        "text": "Guaranteeing that all generated code is secure",
+        "correct": false
+      }
+    ],
+    "explanation": "Copilot speeds up boilerplate work, helps developers stay in flow, and aids learning new languages/frameworks. It does not remove the need for code review and cannot guarantee secure code—developers remain responsible for reviewing suggestions.",
+    "course": "copilot",
+    "source": "curated:multi-2026-07 (new)"
+  },
+  {
+    "question": "In which of the following places can you use GitHub Copilot Chat? (Select all that apply)",
+    "type": "multiple",
+    "options": [
+      {
+        "text": "Supported IDEs such as VS Code, Visual Studio, and JetBrains",
+        "correct": true
+      },
+      {
+        "text": "On GitHub.com",
+        "correct": true
+      },
+      {
+        "text": "In GitHub Mobile",
+        "correct": true
+      },
+      {
+        "text": "In the command line via the GitHub CLI (gh copilot)",
+        "correct": true
+      },
+      {
+        "text": "Natively inside Microsoft Excel cell formulas",
+        "correct": false
+      }
+    ],
+    "explanation": "Copilot Chat is available in supported IDEs, on GitHub.com, in GitHub Mobile, and in the terminal through the GitHub CLI (gh copilot). It is not a native Excel formula feature.",
+    "course": "copilot",
+    "source": "curated:multi-2026-07 (new)"
   }
 ]
